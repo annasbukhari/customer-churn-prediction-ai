@@ -8,6 +8,8 @@
 
 **Repository:** [customer-churn-prediction-ai](https://github.com/annasbukhari/customer-churn-prediction-ai)
 
+**Live demo:** [Try the Streamlit dashboard](https://customer-churn-ai-annasbukhari.streamlit.app/)
+
 ## Overview
 
 Customer churn prediction helps a business identify customers who may be at risk of leaving. A risk ranking can help teams prioritize customer support or retention outreach. It does not establish why a customer leaves, and predictions should be evaluated alongside business costs and customer outcomes.
@@ -135,17 +137,9 @@ These genuine screenshots were captured from the running Streamlit dashboard. Th
 
 ### Streamlit Community Cloud deployment
 
-**Deployment status: not deployed.** The repository is structured for a Community Cloud deployment: `day6_dashboard.py` is at the repository root, `requirements.txt` is beside it, the model and datasets are committed, and the app resolves data paths from the project files. The saved model records scikit-learn 1.9.1, while `requirements.txt` currently permits a range of scikit-learn versions; verify the deployed runtime against that model version before sharing the app. If needed, pin the matching version in `requirements.txt` and redeploy.
+**Live demo:** [Open Customer Churn Prediction AI](https://customer-churn-ai-annasbukhari.streamlit.app/)
 
-To deploy after confirming dependency compatibility:
-
-1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and authorize access to this public repository.
-2. Choose **Create app**, then select `annasbukhari/customer-churn-prediction-ai`, branch `main`, and entrypoint `day6_dashboard.py`.
-3. In **Advanced settings**, select Python 3.12 to match the project's documented local runtime.
-4. Deploy and review the build logs. Open the generated app URL and check all six pages, a sample customer prediction, and the dashboard's model/data integrity status.
-5. Add the public demo URL to this README only after those checks succeed.
-
-The app is not yet publicly hosted, so a live demo link is intentionally omitted.
+**Deployment status: live and verified.** The app is deployed from the `main` branch with `day6_dashboard.py` as its entrypoint. The successful Community Cloud build used Python 3.12.16, scikit-learn 1.9.1, and Streamlit 1.68.0. All six dashboard pages loaded, the dashboard showed model and dataset integrity as verified, and Sample A returned a churn prediction of **Yes** with a **High** risk band (model score 0.8726). The score is a ranking signal, not a calibrated real-world churn probability.
 
 ## Technologies
 
