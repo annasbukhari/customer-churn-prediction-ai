@@ -20,7 +20,7 @@ This project uses the IBM Telco Customer Churn sample dataset to build and inspe
 
 Customer churn reduces recurring revenue and increases the effort required to replace departing customers. This project explores whether historical telecom customer attributes can help rank customers by churn risk, so a business team can prioritize follow-up. A model score is a decision-support signal; it does not explain the cause of churn or guarantee that an intervention will retain a customer.
 
-## Project objectives
+## Business objectives
 
 - Explore and validate the supplied telecom churn data before modeling.
 - Build a reproducible preprocessing and model-comparison workflow.
@@ -60,6 +60,25 @@ Exploratory analysis found 11 whitespace-only values in TotalCharges. All 11 row
 6. **Explain and apply:** Calculate permutation feature importance, review descriptive customer segments, validate individual customer input, and present results through the dashboard.
 
 The numeric fields are tenure, MonthlyCharges, and TotalCharges. The remaining 16 inputs are categorical, including SeniorCitizen. The pipelines impute missing values and one-hot encode categories; Logistic Regression also scales numeric features. Class weights are balanced to account for class imbalance.
+
+## Project architecture
+
+```mermaid
+flowchart LR
+    raw["IBM Telco sample CSV"] --> eda["Day 1: exploratory analysis"]
+    raw --> prep["Day 2: clean and validate"]
+    prep --> clean["Processed customer dataset"]
+    clean --> train["Day 3: train and compare models"]
+    train --> model["Saved scikit-learn pipeline and metadata"]
+    model --> explain["Day 4: model explainability"]
+    clean --> explain
+    model --> predict["Day 5: individual prediction"]
+    model --> dashboard["Day 6: Streamlit dashboard"]
+    clean --> dashboard
+    eda --> artifacts["Reports and charts"]
+    train --> artifacts
+    explain --> artifacts
+```
 
 ## Model performance
 
@@ -140,6 +159,8 @@ These genuine screenshots were captured from the running Streamlit dashboard. Th
 **Live demo:** [Open Customer Churn Prediction AI](https://customer-churn-ai-annasbukhari.streamlit.app/)
 
 **Deployment status: live and verified.** The app is deployed from the `main` branch with `day6_dashboard.py` as its entrypoint. The successful Community Cloud build used Python 3.12.16, scikit-learn 1.9.1, and Streamlit 1.68.0. All six dashboard pages loaded, the dashboard showed model and dataset integrity as verified, and Sample A returned a churn prediction of **Yes** with a **High** risk band (model score 0.8726). The score is a ranking signal, not a calibrated real-world churn probability.
+
+**Community Cloud note:** Community Cloud is free, but it has resource limits that can change. Apps without traffic for 12 hours go to sleep and need to be woken by a visitor. It suits portfolio demos; resource limits may affect app performance. See [Streamlit Community Cloud limits and app hibernation](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app).
 
 ## Technologies
 
