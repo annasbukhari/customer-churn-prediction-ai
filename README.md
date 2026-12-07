@@ -222,8 +222,11 @@ The runner executes historical tests in a temporary project copy because some ea
 - Retention suggestions are hypotheses and should be tested before operational use.
 - No hosted demo, authentication, or production monitoring is included.
 
-## Author
+## 👨‍💻 Author
 
-**Muhammad Annas Bukhari**
+**Muhammad Annas Bukhari** — Original Project Author
 
-GitHub: [@annasbukhari](https://github.com/annasbukhari)
+Aspiring Data Analyst | Python Developer | Machine Learning Enthusiast
+
+- **GitHub Profile:** [annasbukhari](https://github.com/annasbukhari)
+- **Project:** Customer Churn Prediction AI
