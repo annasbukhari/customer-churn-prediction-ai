@@ -14,7 +14,7 @@
 
 Customer churn prediction helps a business identify customers who may be at risk of leaving. A risk ranking can help teams prioritize customer support or retention outreach. It does not establish why a customer leaves, and predictions should be evaluated alongside business costs and customer outcomes.
 
-This project uses the IBM Telco Customer Churn sample dataset to build and inspect a complete workflow: exploratory analysis, data cleaning, model comparison, explainability, individual customer predictions, and a local Streamlit dashboard.
+This project uses the IBM Telco Customer Churn sample dataset to build and inspect a complete workflow: exploratory analysis, data cleaning, model comparison, explainability, individual customer predictions, and a Streamlit dashboard available locally and through the public Streamlit Community Cloud demo.
 
 ## Problem statement
 
@@ -26,7 +26,7 @@ Customer churn reduces recurring revenue and increases the effort required to re
 - Build a reproducible preprocessing and model-comparison workflow.
 - Evaluate a selected model on a held-out test split using more than accuracy alone.
 - Make model behavior inspectable through feature importance and customer-level sensitivity analysis.
-- Present historical patterns and individual risk scoring in a local Streamlit dashboard.
+- Present historical patterns and individual risk scoring through the local dashboard and its public Streamlit Community Cloud demo.
 
 ## Project features
 
@@ -111,7 +111,7 @@ The dashboard has six pages:
 5. **Retention Recommendations** — rule-based suggestions based on customer attributes.
 6. **Model Performance** — saved evaluation metrics and charts.
 
-Before enabling predictions, the dashboard verifies the approved model fingerprint, the raw dataset fingerprint, and that the cleaned dataset matches the cleaning process. If verification fails, predictions are disabled. The dashboard is designed for local use and does not include authentication or public hosting.
+Before enabling predictions, the dashboard verifies the approved model fingerprint, the raw dataset fingerprint, and that the cleaned dataset matches the cleaning process. If verification fails, predictions are disabled. The dashboard is available locally and through the public Streamlit Community Cloud demo. The public demo requires no authentication; use sample inputs only and avoid personal or confidential customer data.
 
 ### Dashboard screenshots
 
@@ -317,7 +317,7 @@ The runner executes historical tests in a temporary project copy because some ea
 - Risk bands are presentation thresholds, not statistically validated business segments.
 - Feature importance and customer sensitivity results are not causal explanations.
 - Retention suggestions are hypotheses and should be tested before operational use.
-- No hosted demo, authentication, or production monitoring is included.
+- The public demo has no authentication or production monitoring and is intended for portfolio evaluation, not customer data.
 
 ## 👨‍💻 Author
 
