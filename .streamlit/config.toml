@@ -1,0 +1,5 @@
+# Day 6: Streamlit settings for the churn dashboard.
+# Turn off Streamlit's anonymous usage statistics so the dashboard sends no
+# telemetry over the network.
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,4 @@
+model,recommended,cv_f1_mean,cv_f1_std,cv_roc_auc_mean,cv_recall_mean,cv_precision_mean,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc,tn,fp,fn,tp,best_params
+Logistic Regression,False,0.6288,0.0213,0.8455,0.7973,0.5193,0.7417,0.5087,0.7861,0.6176,0.8408,751,284,80,294,"{""C"": 0.1}"
+Decision Tree,False,0.6153,0.0197,0.8256,0.796,0.502,0.7402,0.5069,0.7888,0.6172,0.8303,748,287,79,295,"{""max_depth"": 6, ""min_samples_leaf"": 10}"
+Random Forest,True,0.6345,0.014,0.8468,0.7933,0.5289,0.7509,0.5204,0.7861,0.6262,0.842,764,271,80,294,"{""max_depth"": 8, ""min_samples_leaf"": 1}"

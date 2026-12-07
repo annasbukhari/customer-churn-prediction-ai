@@ -1,0 +1,36 @@
+{
+  "model_name": "Random Forest",
+  "best_params": {
+    "max_depth": 8,
+    "min_samples_leaf": 1
+  },
+  "numeric_features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "target": "Churn",
+  "positive_label": "Yes",
+  "threshold": 0.5,
+  "random_state": 42,
+  "scikit_learn_version": "1.9.1",
+  "trained_on": "80% stratified training split of dataset/processed/telco_churn_cleaned.csv"
+}

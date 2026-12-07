@@ -1,0 +1,162 @@
+==============================================================================
+CUSTOMER CHURN PREDICTION AI - DAY 3 MODEL TRAINING & COMPARISON REPORT
+==============================================================================
+Generated : 2026-12-07 03:03:50
+Python    : 3.12.10 | pandas 3.1.2 | numpy 2.5.5 | scikit-learn 1.9.1
+Input     : dataset/processed/telco_churn_cleaned.csv (Day 2 output)
+Runtime   : 21.1 s
+  [FINDING]    = computed by day3_train.py
+  [ASSUMPTION] = judgement or interpretation, not proven by the data
+
+==============================================================================
+1. DATA, TARGET AND SPLIT
+==============================================================================
+[FINDING] Rows: 7,043 | features used: 19 (3 numerical + 16 categorical) | customerID excluded
+[FINDING] Target: Churn -> 1 = Yes (churned), 0 = No
+[FINDING] Split: 80/20, stratified, random_state=42
+  Full : 7,043 rows | churn=1: 1,869 (26.54%) | churn=0: 5,174
+  Train: 5,634 rows | churn=1: 1,495 (26.54%) | churn=0: 4,139
+  Test : 1,409 rows | churn=1:   374 (26.54%) | churn=0: 1,035
+
+==============================================================================
+2. CLASS IMBALANCE
+==============================================================================
+[FINDING] About 26.5% of customers churned: 2.77 non-churners per churner.
+[FINDING] Handling: class_weight='balanced' in all three models. Errors on the minority
+          class (churners) cost more during training. No rows are copied or synthesised,
+          so there is no oversampling leakage risk. SMOTE was not used.
+[ASSUMPTION] Balanced weights favour recall over precision, which suits churn prevention
+             where missing a churner is usually more costly than an unneeded offer.
+
+==============================================================================
+3. TRAINING AND TUNING (TRAINING SET ONLY)
+==============================================================================
+[FINDING] Each model was tuned with GridSearchCV + StratifiedKFold(5, shuffle, random_state=42), scoring='f1'.
+[FINDING] Preprocessing is inside each pipeline, so it is re-fitted on every training fold.
+
+  Model                         CV F1  CV ROC-AUC  CV Recall  CV Precision  Best params
+  Logistic Regression  0.6288+/-0.0213      0.8455     0.7973        0.5193  {'C': 0.1}
+  Decision Tree        0.6153+/-0.0197      0.8256     0.7960        0.5020  {'max_depth': 6, 'min_samples_leaf': 10}
+  Random Forest        0.6345+/-0.0140      0.8468     0.7933        0.5289  {'max_depth': 8, 'min_samples_leaf': 1}
+
+==============================================================================
+4. TEST-SET EVALUATION (UNSEEN DATA, THRESHOLD 0.5)
+==============================================================================
+  Model                 Accuracy  Precision   Recall       F1  ROC-AUC   TN    FP    FN    TP
+  Logistic Regression     0.7417     0.5087   0.7861   0.6176   0.8408   751   284    80   294
+  Decision Tree           0.7402     0.5069   0.7888   0.6172   0.8303   748   287    79   295
+  Random Forest           0.7509     0.5204   0.7861   0.6262   0.8420   764   271    80   294
+
+  TN = stayers correctly predicted | FP = stayers wrongly flagged as churners
+  FN = churners MISSED            | TP = churners correctly caught
+
+--- Classification report: Logistic Regression ---
+              precision    recall  f1-score   support
+
+No churn (0)     0.9037    0.7256    0.8049      1035
+   Churn (1)     0.5087    0.7861    0.6176       374
+
+    accuracy                         0.7417      1409
+   macro avg     0.7062    0.7559    0.7113      1409
+weighted avg     0.7989    0.7417    0.7552      1409
+
+--- Classification report: Decision Tree ---
+              precision    recall  f1-score   support
+
+No churn (0)     0.9045    0.7227    0.8034      1035
+   Churn (1)     0.5069    0.7888    0.6172       374
+
+    accuracy                         0.7402      1409
+   macro avg     0.7057    0.7557    0.7103      1409
+weighted avg     0.7989    0.7402    0.7540      1409
+
+--- Classification report: Random Forest ---
+              precision    recall  f1-score   support
+
+No churn (0)     0.9052    0.7382    0.8132      1035
+   Churn (1)     0.5204    0.7861    0.6262       374
+
+    accuracy                         0.7509      1409
+   macro avg     0.7128    0.7621    0.7197      1409
+weighted avg     0.8031    0.7509    0.7636      1409
+
+==============================================================================
+5. MODEL COMPARISON - ANSWERS
+==============================================================================
+[FINDING] Detects the most churn customers: Decision Tree (295 of 374 churners in the test set).
+[FINDING] Best Recall   : Decision Tree (0.7888)
+[FINDING] Best Precision: Random Forest (0.5204)
+[FINDING] Best F1-score : Random Forest (0.6262)
+[FINDING] Best ROC-AUC  : Random Forest (0.8420)
+[FINDING] Best Accuracy : Random Forest (0.7509) - reported, but NOT used to choose the model.
+[FINDING] The differences are small: the three models catch between 294 and 295 churners, and test F1 spans 0.6172-0.6262.
+[ASSUMPTION] Gaps this small on ~1,400 test rows may not hold on new data; the CV results
+             (5 folds on the training set) are the more reliable basis for the choice.
+
+==============================================================================
+6. RECOMMENDED MODEL
+==============================================================================
+[FINDING] Recommended: Random Forest
+[FINDING] Selection rule (decided before looking at the test set, uses CV only):
+          highest mean CV F1; models within 0.005 F1 of the best are compared on mean
+          CV ROC-AUC; exact ties go to the simpler model.
+[FINDING] Random Forest: CV F1 0.6345, CV ROC-AUC 0.8468, CV recall 0.7933.
+[FINDING] On the unseen test set it scored F1 0.6262, recall 0.7861, precision 0.5204, ROC-AUC 0.8420.
+[FINDING] Test-set F1 confirms the CV choice.
+[FINDING] Saved pipeline (preprocessing + model): models/best_model.joblib
+
+==============================================================================
+7. RECALL, PRECISION AND F1 - THE TRADE-OFF
+==============================================================================
+- Recall    = share of real churners the model catches. Low recall = churners missed (FN),
+              customers lost without any retention attempt.
+- Precision = share of flagged customers who really churn. Low precision = retention
+              offers spent on customers who would have stayed (FP).
+- F1-score  = balance of the two (harmonic mean). It drops if either one is poor.
+- Accuracy can look good while missing many churners, because 73% of customers stay.
+[ASSUMPTION] The real cost of an FN vs an FP is unknown. If a lost customer costs much more
+             than an offer, a recall-heavy model or a lower threshold may be preferred; that
+             threshold must then be chosen with cross-validation, never with the test set.
+
+==============================================================================
+8. DATA LEAKAGE PREVENTION
+==============================================================================
+- customerID and Churn are excluded from the features (column list is explicit).
+- Split 80/20 with stratify=y and random_state=42 BEFORE any transformation is fitted.
+- Imputers, StandardScaler and OneHotEncoder live inside sklearn Pipelines/ColumnTransformer:
+-   fitted on training data only, and re-fitted per fold inside cross-validation.
+- Hyperparameter tuning and model selection used StratifiedKFold CV on the training set only.
+- The test set was used once, for the final metrics; threshold fixed at 0.5 (not tuned).
+- OneHotEncoder(handle_unknown='ignore') handles categories never seen in training.
+- class_weight='balanced' instead of oversampling: no synthetic rows, no leakage path.
+
+==============================================================================
+9. RAW DATA INTEGRITY
+==============================================================================
+[FINDING] Raw CSV SHA-256 before: 16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91
+[FINDING] Raw CSV SHA-256 after : 16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91
+[FINDING] Raw CSV unchanged: Yes
+
+==============================================================================
+10. SAVED MODEL CHECK
+==============================================================================
+[FINDING] Reloaded models/best_model.joblib and predicted 3 test-set customers:
+   customerID  churn_probability churn_prediction actual_churn
+0  4376-KFVRS             0.0518               No           No
+1  2754-SDJRD             0.8048              Yes           No
+2  9917-KWRBE             0.1542               No           No
+[FINDING] Reloaded model gives the same test-set labels, and probabilities within 1e-9, as the in-memory model: Yes
+
+==============================================================================
+11. KNOWN LIMITATIONS
+==============================================================================
+- Single dataset, single 80/20 split; test metrics carry sampling noise (about 1,400 rows).
+- Small hyperparameter grids by design; larger searches might gain a little.
+- Threshold fixed at 0.5; business-cost-based threshold tuning is not done on Day 3.
+- No feature importance / explainability analysis yet.
+- The saved .joblib file should be loaded with the same scikit-learn version (1.9.1 here; see models/best_model_metadata.json).
+- Zero-filled TotalCharges (11 rows) follows the Day 2 assumption.
+
+------------------------------------------------------------------------------
+End of report
+------------------------------------------------------------------------------

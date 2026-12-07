@@ -1,0 +1,12 @@
+# Customer Churn Prediction AI - Day 1 dependencies
+# Tested with Python 3.12 (see README for the exact versions verified).
+pandas>=2.2.2,<4.0
+numpy>=1.26.4,<3.0
+matplotlib>=3.8.4,<4.0
+seaborn>=0.13.2,<0.14
+# Added on Day 3 (model training)
+scikit-learn>=1.5.2,<2.0
+joblib>=1.4.2,<2.0
+
+# Added on Day 6 (Streamlit dashboard)
+streamlit==1.68.0

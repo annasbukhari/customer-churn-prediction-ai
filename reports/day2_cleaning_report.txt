@@ -1,0 +1,142 @@
+==============================================================================
+CUSTOMER CHURN PREDICTION AI - DAY 2 CLEANING REPORT
+==============================================================================
+Generated : 2026-12-07 03:03:07
+Python    : 3.12.10 | pandas 3.1.2 | numpy 2.5.5
+Input     : dataset/WA_Fn-UseC_-Telco-Customer-Churn.csv (read-only)
+Output    : dataset/processed/telco_churn_cleaned.csv
+Strategy  : BLANK_TOTALCHARGES_STRATEGY = 'zero'
+Result    : ALL 10 VALIDATION RULES PASSED
+
+  [FINDING]    = computed from the data by day2_preprocessing.py
+  [ASSUMPTION] = a judgement or interpretation, not proven by the data
+
+==============================================================================
+1. SHAPE BEFORE AND AFTER
+==============================================================================
+[FINDING] Raw     : 7,043 rows x 21 columns
+[FINDING] Cleaned : 7,043 rows x 21 columns
+[FINDING] Rows removed: 0
+
+==============================================================================
+2. CHANGES MADE
+==============================================================================
+[FINDING] Text cells changed by trimming spaces: 11
+          (the blank TotalCharges cells ' ' become '' here; no other value had extra spaces)
+[FINDING] Blank TotalCharges values handled: 11
+[FINDING] Action: filled with 0.00
+  Affected rows (values as they were in the raw file):
+    index=488   customerID=4472-LVYGI  tenure=0  MonthlyCharges=52.55  TotalCharges raw=' ' -> 0.00
+    index=753   customerID=3115-CZMZD  tenure=0  MonthlyCharges=20.25  TotalCharges raw=' ' -> 0.00
+    index=936   customerID=5709-LVOEQ  tenure=0  MonthlyCharges=80.85  TotalCharges raw=' ' -> 0.00
+    index=1082  customerID=4367-NUYAO  tenure=0  MonthlyCharges=25.75  TotalCharges raw=' ' -> 0.00
+    index=1340  customerID=1371-DWPAZ  tenure=0  MonthlyCharges=56.05  TotalCharges raw=' ' -> 0.00
+    index=3331  customerID=7644-OMVMY  tenure=0  MonthlyCharges=19.85  TotalCharges raw=' ' -> 0.00
+    index=3826  customerID=3213-VVOLG  tenure=0  MonthlyCharges=25.35  TotalCharges raw=' ' -> 0.00
+    index=4380  customerID=2520-SGTTA  tenure=0  MonthlyCharges=20.0  TotalCharges raw=' ' -> 0.00
+    index=5218  customerID=2923-ARZLG  tenure=0  MonthlyCharges=19.7  TotalCharges raw=' ' -> 0.00
+    index=6670  customerID=4075-WKNIU  tenure=0  MonthlyCharges=73.35  TotalCharges raw=' ' -> 0.00
+    index=6754  customerID=2775-SEFEE  tenure=0  MonthlyCharges=61.9  TotalCharges raw=' ' -> 0.00
+[FINDING] TotalCharges converted from text to float64.
+
+==============================================================================
+3. WHY ZERO FOR THE BLANK TotalCharges VALUES
+==============================================================================
+[FINDING] Every blank TotalCharges row has tenure 0, and the file has 11 rows with tenure 0 in total (the same rows).
+[FINDING] For tenure > 0, TotalCharges / (tenure x MonthlyCharges): median 1.000, 25%-75% 0.980-1.020, min 0.689, max 1.573
+[ASSUMPTION] Zero imputation is based on this OBSERVED DATASET PATTERN. It is an assumption,
+             NOT a confirmed fact about the telecom company's billing system. The dataset
+             has no documentation saying why these values are blank.
+[ASSUMPTION] The strategy is configurable (BLANK_TOTALCHARGES_STRATEGY in src/preprocessing.py:
+             'zero', 'drop' or 'monthly') so this decision can be revisited.
+
+==============================================================================
+4. DATA TYPES BEFORE AND AFTER
+==============================================================================
+  column             before     after
+  customerID         str        string
+  gender             str        category
+  SeniorCitizen      int64      category
+  Partner            str        category
+  Dependents         str        category
+  tenure             int64      int64
+  PhoneService       str        category
+  MultipleLines      str        category
+  InternetService    str        category
+  OnlineSecurity     str        category
+  OnlineBackup       str        category
+  DeviceProtection   str        category
+  TechSupport        str        category
+  StreamingTV        str        category
+  StreamingMovies    str        category
+  Contract           str        category
+  PaperlessBilling   str        category
+  PaymentMethod      str        category
+  MonthlyCharges     float64    float64
+  TotalCharges       str        float64
+  Churn              str        category
+
+[FINDING] SeniorCitizen keeps its values 0 and 1 but is now typed as 'category'.
+[ASSUMPTION] NOTE FOR FUTURE ML PREPROCESSING: SeniorCitizen must be handled explicitly.
+             It is already 0/1 (unlike the Yes/No text columns), so it must not be
+             scaled like a continuous number or encoded a second time by mistake.
+[FINDING] Label columns typed 'category' keep their original text values (no encoding).
+
+==============================================================================
+5. VALIDATION RESULTS
+==============================================================================
+  Rule  1: PASS  Shape, column names and order
+           7,043 rows x 21 columns (expected 7,043 x 21)
+  Rule  2: PASS  No NaN in any column
+           0 NaN cells
+  Rule  3: PASS  No blank text in any column
+           0 blank cells
+  Rule  4: PASS  Every column has its DTYPE_SCHEMA type
+           all match
+  Rule  5: PASS  Value ranges
+           tenure 0-72, MonthlyCharges > 0, TotalCharges >= 0
+  Rule  6: PASS  TotalCharges vs tenure (dataset-specific rule)
+           11 rows with tenure 0 all have TotalCharges 0.00; all other rows > 0
+  Rule  7: PASS  customerID unique, same IDs as raw
+           7,043 unique IDs of 7,043 rows
+  Rule  8: PASS  Same label values as raw; Churn only Yes/No
+           no new or missing labels
+  Rule  9: PASS  Every cell outside the fixed cells equals raw
+           0 unintended changes; 11 TotalCharges cells intentionally filled
+  Rule 10: PASS  Raw CSV fingerprint unchanged
+           SHA-256 16320c9c1ec72448...
+
+[ASSUMPTION] Rule 6 (TotalCharges = 0 exactly where tenure = 0, > 0 elsewhere) is a
+             DATASET-SPECIFIC validation rule that checks this cleaning step on this file.
+             It is NOT a universal business rule (a real company could, for example,
+             charge a setup fee before the first full month).
+
+==============================================================================
+6. CLEANED NUMERICAL SUMMARY
+==============================================================================
+        tenure  MonthlyCharges  TotalCharges
+count  7043.00         7043.00       7043.00
+mean     32.37           64.76       2279.73
+std      24.56           30.09       2266.79
+min       0.00           18.25          0.00
+25%       9.00           35.50        398.55
+50%      29.00           70.35       1394.55
+75%      55.00           89.85       3786.60
+max      72.00          118.75       8684.80
+
+==============================================================================
+7. RAW FILE INTEGRITY
+==============================================================================
+[FINDING] Raw CSV SHA-256 before: 16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91
+[FINDING] Raw CSV SHA-256 after : 16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91
+[FINDING] Raw CSV unchanged: Yes
+
+==============================================================================
+8. NOT DONE ON DAY 2 (later phases)
+==============================================================================
+- No encoding, scaling, feature engineering, customerID removal, train/test split or modelling.
+- No Day 1 file was modified.
+
+------------------------------------------------------------------------------
+End of report
+------------------------------------------------------------------------------

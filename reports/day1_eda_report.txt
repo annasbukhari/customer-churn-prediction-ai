@@ -1,0 +1,206 @@
+==============================================================================
+CUSTOMER CHURN PREDICTION AI - DAY 1 EDA REPORT
+==============================================================================
+Generated : 2026-12-07 03:03:05
+Dataset   : WA_Fn-UseC_-Telco-Customer-Churn.csv
+Python    : 3.12.10 | pandas 3.1.2 | numpy 2.5.5
+Scope     : Day 1 only (loading + EDA). The original CSV was read, never modified.
+
+HOW TO READ THIS REPORT
+  [FINDING]    = computed directly from the data by day1_eda.py
+  [ASSUMPTION] = interpretation or hypothesis, NOT proven by Day 1 analysis
+
+==============================================================================
+1. DATASET OVERVIEW
+==============================================================================
+
+[FINDING] Records (rows)  : 7,043
+[FINDING] Columns         : 21
+[FINDING] Matches expected shape (7,043 x 21): Yes
+[FINDING] Missing expected columns   : None
+[FINDING] Unexpected extra columns   : None
+[FINDING] Target variable            : Churn
+
+Columns and data types as loaded:
+  customerID         str
+  gender             str
+  SeniorCitizen      int64
+  Partner            str
+  Dependents         str
+  tenure             int64
+  PhoneService       str
+  MultipleLines      str
+  InternetService    str
+  OnlineSecurity     str
+  OnlineBackup       str
+  DeviceProtection   str
+  TechSupport        str
+  StreamingTV        str
+  StreamingMovies    str
+  Contract           str
+  PaperlessBilling   str
+  PaymentMethod      str
+  MonthlyCharges     float64
+  TotalCharges       str
+  Churn              str
+
+==============================================================================
+2. DATA QUALITY FINDINGS
+==============================================================================
+
+2.1 Missing values (NaN)
+[FINDING] Total NaN cells: 0
+  Columns with NaN: None
+
+2.2 Empty / blank string values (hidden missing values)
+[FINDING] Total blank-string cells: 11
+  TotalCharges: 11 blank value(s)
+
+2.3 Duplicate records
+[FINDING] Fully duplicated rows   : 0
+[FINDING] Duplicated customerIDs  : 0
+
+2.4 TotalCharges investigation
+[FINDING] Loaded dtype: 'str' (numeric dtype: False)
+[FINDING] Blank values: 11 (raw content: ' ')
+[FINDING] Other non-numeric values: 0
+[FINDING] Values that convert to numbers: 7,032
+[FINDING] Tenure of the rows with blank TotalCharges: [0]
+[FINDING] Data type needs correction: Yes
+[ASSUMPTION] The blanks probably belong to brand-new customers (tenure 0) who have not been billed yet. This is consistent with the data but not confirmed by the source.
+  Rows affected:
+    index=488   customerID=4472-LVYGI  tenure=0  MonthlyCharges=52.55  Churn=No
+    index=753   customerID=3115-CZMZD  tenure=0  MonthlyCharges=20.25  Churn=No
+    index=936   customerID=5709-LVOEQ  tenure=0  MonthlyCharges=80.85  Churn=No
+    index=1082  customerID=4367-NUYAO  tenure=0  MonthlyCharges=25.75  Churn=No
+    index=1340  customerID=1371-DWPAZ  tenure=0  MonthlyCharges=56.05  Churn=No
+    index=3331  customerID=7644-OMVMY  tenure=0  MonthlyCharges=19.85  Churn=No
+    index=3826  customerID=3213-VVOLG  tenure=0  MonthlyCharges=25.35  Churn=No
+    index=4380  customerID=2520-SGTTA  tenure=0  MonthlyCharges=20.0  Churn=No
+    index=5218  customerID=2923-ARZLG  tenure=0  MonthlyCharges=19.7  Churn=No
+    index=6670  customerID=4075-WKNIU  tenure=0  MonthlyCharges=73.35  Churn=No
+    index=6754  customerID=2775-SEFEE  tenure=0  MonthlyCharges=61.9  Churn=No
+  Day 1 action: none (no cleaning). Conversion/handling is planned for Day 2.
+
+2.5 Incorrect / suspicious data types
+[FINDING] TotalCharges is stored as 'str' (text) but represents money; it should be numeric (float).
+[FINDING] SeniorCitizen is stored as 'int64' with values [0, 1]; it is a Yes/No flag, so it behaves like a categorical feature even though pandas sees it as a number.
+
+2.6 Unique values in important columns
+[FINDING] customerID      unique=7043   e.g. ['7590-VHVEG', '5575-GNVDE', '3668-QPYBK', '7795-CFOCW']
+[FINDING] TotalCharges    unique=6531   e.g. ['29.85', '1889.5', '108.15', '1840.75']
+[FINDING] MonthlyCharges  unique=1585   e.g. ['29.85', '56.95', '53.85', '42.3']
+[FINDING] tenure          unique=73     e.g. ['1', '34', '2', '45']
+[FINDING] Churn           unique=2      e.g. ['No', 'Yes']
+[FINDING] customerID is unique for every row: Yes (it is an identifier, not a predictive feature).
+
+==============================================================================
+3. NUMERICAL FEATURE SUMMARY
+==============================================================================
+
+Numerical columns by pandas dtype (3): ['SeniorCitizen', 'tenure', 'MonthlyCharges']
+Continuous numeric features analysed: tenure, MonthlyCharges, TotalCharges (TotalCharges via a temporary numeric view, blanks excluded)
+
+        tenure  MonthlyCharges  TotalCharges
+count  7043.00         7043.00       7032.00
+mean     32.37           64.76       2283.30
+std      24.56           30.09       2266.77
+min       0.00           18.25         18.80
+25%       9.00           35.50        401.45
+50%      29.00           70.35       1397.48
+75%      55.00           89.85       3794.74
+max      72.00          118.75       8684.80
+
+Skewness:
+tenure            0.240
+MonthlyCharges   -0.221
+TotalCharges      0.962
+
+Tenure distribution (months):
+    0-12 months : 2,186 customers (31.0%)
+   13-24 months : 1,024 customers (14.5%)
+   25-36 months :   832 customers (11.8%)
+   37-48 months :   762 customers (10.8%)
+   49-60 months :   832 customers (11.8%)
+   61-72 months : 1,407 customers (20.0%)
+
+==============================================================================
+4. CATEGORICAL FEATURE SUMMARY
+==============================================================================
+
+Categorical columns by pandas dtype (18): ['customerID', 'gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'TotalCharges', 'Churn']
+(customerID = identifier; TotalCharges = numeric stored as text; SeniorCitizen = 0/1 flag stored as integer)
+
+  gender: Male=3,555 (50.5%), Female=3,488 (49.5%)
+  SeniorCitizen: 0=5,901 (83.8%), 1=1,142 (16.2%)
+  Partner: No=3,641 (51.7%), Yes=3,402 (48.3%)
+  Dependents: No=4,933 (70.0%), Yes=2,110 (30.0%)
+  PhoneService: Yes=6,361 (90.3%), No=682 (9.7%)
+  MultipleLines: No=3,390 (48.1%), Yes=2,971 (42.2%), No phone service=682 (9.7%)
+  InternetService: Fiber optic=3,096 (44.0%), DSL=2,421 (34.4%), No=1,526 (21.7%)
+  OnlineSecurity: No=3,498 (49.7%), Yes=2,019 (28.7%), No internet service=1,526 (21.7%)
+  OnlineBackup: No=3,088 (43.8%), Yes=2,429 (34.5%), No internet service=1,526 (21.7%)
+  DeviceProtection: No=3,095 (43.9%), Yes=2,422 (34.4%), No internet service=1,526 (21.7%)
+  TechSupport: No=3,473 (49.3%), Yes=2,044 (29.0%), No internet service=1,526 (21.7%)
+  StreamingTV: No=2,810 (39.9%), Yes=2,707 (38.4%), No internet service=1,526 (21.7%)
+  StreamingMovies: No=2,785 (39.5%), Yes=2,732 (38.8%), No internet service=1,526 (21.7%)
+  Contract: Month-to-month=3,875 (55.0%), Two year=1,695 (24.1%), One year=1,473 (20.9%)
+  PaperlessBilling: Yes=4,171 (59.2%), No=2,872 (40.8%)
+  PaymentMethod: Electronic check=2,365 (33.6%), Mailed check=1,612 (22.9%), Bank transfer (automatic)=1,544 (21.9%), Credit card (automatic)=1,522 (21.6%)
+  Churn: No=5,174 (73.5%), Yes=1,869 (26.5%)
+
+==============================================================================
+5. CHURN DISTRIBUTION (TARGET)
+==============================================================================
+
+[FINDING] Churn=No: 5,174 customers (73.46%)
+[FINDING] Churn=Yes: 1,869 customers (26.54%)
+[FINDING] The classes are imbalanced: about 26.5% churned vs 73.5% stayed.
+[ASSUMPTION] Accuracy alone will be a misleading metric for a later model; precision/recall/F1 should be considered (decided in a later phase).
+
+==============================================================================
+6. OBSERVATIONS FROM VISUALIZATIONS
+==============================================================================
+
+Charts saved:
+  reports/01_churn_distribution.png
+  reports/02_monthly_charges_histogram.png
+  reports/03_total_charges_histogram.png
+  reports/04_tenure_histogram.png
+  reports/05_churn_by_contract.png
+  reports/06_churn_by_internet_service.png
+
+6.1 Churn by Contract (chart 05)
+[FINDING] Month-to-month  customers=3,875  churn rate=42.71%
+[FINDING] One year        customers=1,473  churn rate=11.27%
+[FINDING] Two year        customers=1,695  churn rate=2.83%
+6.2 Churn by Internet Service (chart 06)
+[FINDING] Fiber optic     customers=3,096  churn rate=41.89%
+[FINDING] DSL             customers=2,421  churn rate=18.96%
+[FINDING] No              customers=1,526  churn rate=7.40%
+6.3 Tenure, Monthly and Total Charges (charts 02-04) - medians by churn group
+       tenure  MonthlyCharges  TotalCharges
+Churn
+No       38.0           64.43       1683.60
+Yes      10.0           79.65        703.55
+[FINDING] Median tenure: churned=10.0 vs stayed=38.0 months.
+[FINDING] Median MonthlyCharges: churned=79.65 vs stayed=64.43 USD.
+[FINDING] Median TotalCharges: churned=703.55 vs stayed=1683.6 USD.
+[FINDING] TotalCharges skewness = 0.962 (right-skewed: many small totals, few large ones).
+
+Interpretations (to be tested later, not proven here):
+[ASSUMPTION] Contract type and tenure look like strong churn signals; short, flexible contracts appear riskier.
+[ASSUMPTION] Higher monthly charges may contribute to churn (e.g. price sensitivity), but correlation is not causation.
+[ASSUMPTION] TotalCharges is largely driven by tenure x MonthlyCharges, so it may be redundant with those features. Not verified on Day 1.
+
+==============================================================================
+7. LIMITATIONS & NEXT STEPS
+==============================================================================
+
+- Day 1 is descriptive only. No cleaning, encoding, scaling, feature engineering or modelling was performed.
+- The original CSV was not modified.
+- Open items for Day 2 (pending approval): decide how to handle the blank TotalCharges values and convert the column to numeric.
+
+------------------------------------------------------------------------------
+End of report
+------------------------------------------------------------------------------
