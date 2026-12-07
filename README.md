@@ -14,6 +14,18 @@ Customer churn prediction helps a business identify customers who may be at risk
 
 This project uses the IBM Telco Customer Churn sample dataset to build and inspect a complete workflow: exploratory analysis, data cleaning, model comparison, explainability, individual customer predictions, and a local Streamlit dashboard.
 
+## Problem statement
+
+Customer churn reduces recurring revenue and increases the effort required to replace departing customers. This project explores whether historical telecom customer attributes can help rank customers by churn risk, so a business team can prioritize follow-up. A model score is a decision-support signal; it does not explain the cause of churn or guarantee that an intervention will retain a customer.
+
+## Project objectives
+
+- Explore and validate the supplied telecom churn data before modeling.
+- Build a reproducible preprocessing and model-comparison workflow.
+- Evaluate a selected model on a held-out test split using more than accuracy alone.
+- Make model behavior inspectable through feature importance and customer-level sensitivity analysis.
+- Present historical patterns and individual risk scoring in a local Streamlit dashboard.
+
 ## Project features
 
 - Exploratory data analysis with saved charts and a written report.
@@ -80,6 +92,61 @@ The dashboard has six pages:
 
 Before enabling predictions, the dashboard verifies the approved model fingerprint, the raw dataset fingerprint, and that the cleaned dataset matches the cleaning process. If verification fails, predictions are disabled. The dashboard is designed for local use and does not include authentication or public hosting.
 
+### Dashboard screenshots
+
+These genuine screenshots were captured from the running Streamlit dashboard. The sidebar showed the approved model and dataset integrity checks as verified. The customer prediction uses the project's documented Sample A; its displayed score is a model ranking signal, not a calibrated churn probability.
+
+<details>
+<summary>Business Overview</summary>
+
+![Business Overview page showing historical churn and model risk distribution](screenshots/business-overview.jpeg)
+</details>
+
+<details>
+<summary>Individual Customer Prediction</summary>
+
+![Customer prediction page with the documented Sample A prediction](screenshots/customer-prediction.jpeg)
+</details>
+
+<details>
+<summary>Risk Assessment</summary>
+
+![Risk Assessment page showing score bands and sample customer risk](screenshots/risk-assessment.jpeg)
+</details>
+
+<details>
+<summary>Explainability</summary>
+
+![Explainability page showing permutation feature importance and sample sensitivity analysis](screenshots/explainability.jpeg)
+</details>
+
+<details>
+<summary>Retention Recommendations</summary>
+
+![Retention Recommendations page showing rule-based suggestions for Sample A](screenshots/retention-recommendations.jpeg)
+</details>
+
+<details>
+<summary>Model Performance</summary>
+
+![Model Performance page showing held-out test metrics and model comparison](screenshots/model-performance.jpeg)
+</details>
+
+
+### Streamlit Community Cloud deployment
+
+**Deployment status: not deployed.** The repository is structured for a Community Cloud deployment: `day6_dashboard.py` is at the repository root, `requirements.txt` is beside it, the model and datasets are committed, and the app resolves data paths from the project files. The saved model records scikit-learn 1.9.1, while `requirements.txt` currently permits a range of scikit-learn versions; verify the deployed runtime against that model version before sharing the app. If needed, pin the matching version in `requirements.txt` and redeploy.
+
+To deploy after confirming dependency compatibility:
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and authorize access to this public repository.
+2. Choose **Create app**, then select `annasbukhari/customer-churn-prediction-ai`, branch `main`, and entrypoint `day6_dashboard.py`.
+3. In **Advanced settings**, select Python 3.12 to match the project's documented local runtime.
+4. Deploy and review the build logs. Open the generated app URL and check all six pages, a sample customer prediction, and the dashboard's model/data integrity status.
+5. Add the public demo URL to this README only after those checks succeed.
+
+The app is not yet publicly hosted, so a live demo link is intentionally omitted.
+
 ## Technologies
 
 - **Language:** Python 3.12
@@ -126,6 +193,13 @@ Before enabling predictions, the dashboard verifies the approved model fingerpri
 │   ├── day3_model_comparison.txt
 │   ├── day4_explainability_report.md
 │   └── day5_prediction_report.md
+├── screenshots/
+│   ├── business-overview.jpeg
+│   ├── customer-prediction.jpeg
+│   ├── explainability.jpeg
+│   ├── model-performance.jpeg
+│   ├── retention-recommendations.jpeg
+│   └── risk-assessment.jpeg
 ├── src/
 │   ├── __init__.py
 │   ├── day6_dashboard_data.py
@@ -211,6 +285,14 @@ python day6_isolated_regression.py
 ~~~
 
 The runner executes historical tests in a temporary project copy because some earlier test suites regenerate reports or the model artifact. It checks that the real project remains unchanged after the run.
+
+## Future improvements
+
+- Evaluate performance on newer or time-based customer cohorts when suitable data is available.
+- Calibrate model scores and choose decision thresholds using documented business costs.
+- Test retention actions with controlled experiments before treating recommendations as effective.
+- Add monitoring for data quality and model drift before any production use.
+- If the dashboard is deployed for business users, review authentication, privacy, and data-handling requirements for that deployment.
 
 ## Limitations
 
