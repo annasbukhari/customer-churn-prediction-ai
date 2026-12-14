@@ -10,6 +10,8 @@
 
 **Live demo:** [Try the Streamlit dashboard](https://customer-churn-ai-annasbukhari.streamlit.app/)
 
+**Project showcase:** [One-page project summary with results and screenshots](https://annas-churn-ai.netlify.app)
+
 ## Overview
 
 Customer churn prediction helps a business identify customers who may be at risk of leaving. A risk ranking can help teams prioritize customer support or retention outreach. It does not establish why a customer leaves, and predictions should be evaluated alongside business costs and customer outcomes.
@@ -327,3 +329,4 @@ Aspiring Data Analyst | Python Developer | Machine Learning Enthusiast
 
 - **GitHub Profile:** [annasbukhari](https://github.com/annasbukhari)
 - **Project:** Customer Churn Prediction AI
+- **Showcase page:** [annas-churn-ai.netlify.app](https://annas-churn-ai.netlify.app)
